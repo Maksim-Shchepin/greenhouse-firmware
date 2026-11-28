@@ -510,6 +510,9 @@
         if (method === 'POST' && route === '/api/settings/device') {
             return !/"ap_(ssid|password|open)"/.test(body || '');
         }
+        if (method === 'POST' && route === '/api/crash/send') {
+            return true;
+        }
         return (method === 'POST' || method === 'PUT') && route === '/api/themes';
     }
 
